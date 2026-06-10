@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monitor HC-05</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Controles de conexion">
+        <div>
+          <p class="eyebrow">Bluetooth Serial</p>
+          <h1>Monitor HC-05</h1>
+        </div>
+        <div class="controls">
+          <label class="select-wrap">
+            <span>Baudios</span>
+            <select id="baudRate">
+              <option value="9600" selected>9600</option>
+              <option value="19200">19200</option>
+              <option value="38400">38400</option>
+              <option value="57600">57600</option>
+              <option value="115200">115200</option>
+            </select>
+          </label>
+          <button id="connectButton" class="primary">Conectar</button>
+          <button id="disconnectButton" disabled>Desconectar</button>
+        </div>
+      </section>
+
+      <section class="status-band" aria-live="polite">
+        <div>
+          <span class="label">Conexion</span>
+          <strong id="connectionState">Sin conectar</strong>
+        </div>
+        <div>
+          <span class="label">Ultimo mensaje</span>
+          <strong id="lastMessage">Esperando datos</strong>
+        </div>
+        <div>
+          <span class="label">Hora</span>
+          <strong id="lastSeen">--:--:--</strong>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel robot-panel">
+          <div class="robot-card">
+            <div id="robotIcon" class="robot-icon waiting">
+              <span class="sensor-dot"></span>
+              <span class="wheel left"></span>
+              <span class="wheel right"></span>
+            </div>
+            <div>
+              <span class="label">Accion actual</span>
+              <h2 id="currentAction">ESPERANDO</h2>
+            </div>
+          </div>
+          <div class="metric-row">
+            <div>
+              <span class="label">Derecha</span>
+              <strong id="rightTurns">0</strong>
+            </div>
+            <div>
+              <span class="label">Izquierda</span>
+              <strong id="leftTurns">0</strong>
+            </div>
+            <div>
+              <span class="label">Obstaculos</span>
+              <strong id="obstacles">0</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Datos recibidos</h2>
+            <button id="clearButton" class="ghost">Limpiar</button>
+          </div>
+          <div id="log" class="log" role="log" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <section class="tips">
+        <strong>Para usarlo:</strong>
+        empareja el HC-05 en Windows, abre esta pagina en Chrome o Edge, pulsa Conectar y selecciona el puerto COM del modulo. Tu codigo manda datos a 9600 baudios.
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
